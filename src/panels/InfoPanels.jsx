@@ -155,7 +155,7 @@ const InfoPanels = ({datos, onClose, onAbrirVideo, videoAbierto}) => {
                     {datos.entrevistas && datos.entrevistas.length > 0 && (
     <section className="modal-seccion">
         <h3>Entrevistas relacionadas</h3>
-        <div className="entrevistas-grid">
+        <div className="entrevistas-grid" onPointerDown={(e) => e.stopPropagation()}>
             {datos.entrevistas.map((ent, index) => (
                 <div key={index} className="entrevista-card">
                     <h4>{ent.titulo}</h4>
