@@ -90,6 +90,89 @@ src/
   main.jsx           Punto de entrada de React.
 ```
 
+## Arquitectura del programa
+
+CONTRAPLANO utiliza una arquitectura modular basada en componentes de React. Vite administra el proceso de desarrollo y la compilación; React mantiene el estado de la interfaz y React Three Fiber representa la experiencia tridimensional dentro de un elemento `Canvas`.
+
+```mermaid
+flowchart TD
+    A[main.jsx<br/>Entrada de React] --> B[PTable.jsx<br/>Componente principal]
+    B --> C[React Three Fiber<br/>Canvas 3D]
+    B --> D[Estado de interacción]
+
+    C --> E[Etapas 3D]
+    C --> F[Personajes 3D]
+    C --> G[Mesa y recursos 3D]
+    C --> H[Iluminación y entorno]
+
+    E --> I[Eventos hover, foco y clic]
+    F --> I
+    G --> I
+
+    I --> J[anunciar / openPanel]
+    J --> K[DataPanels.jsx<br/>Información por clave]
+    J --> L[InfoPanels.jsx<br/>Panel modal]
+    J --> M[A11yAnnouncer<br/>Anuncios accesibles]
+
+    L --> N[VideoModal.jsx<br/>Entrevistas]
+    L --> O[Recursos PDF]
+```
+
+### Componentes principales
+
+- **`main.jsx`** configura el enrutador del navegador y monta la aplicación en el elemento `root`.
+- **`ProductionTable/PTable.jsx`** coordina la escena, el estado activo, los paneles, los anuncios y el reproductor de video.
+- **`Objects/`** contiene los objetos tridimensionales de las etapas y los recursos de producción.
+- **`People3d/`** contiene los modelos y comportamientos de los personajes participantes.
+- **`lights/`** centraliza la configuración de luces utilizadas por la escena.
+- **`panels/DataPanels.jsx`** funciona como origen de datos para títulos, contenidos, roles, entrevistas y documentos.
+- **`panels/InfoPanels.jsx`** presenta el contenido seleccionado en diálogos modales, controla el cierre y restaura el foco.
+- **`panels/Video.jsx`** muestra las entrevistas alojadas en YouTube dentro de un modal.
+- **`route/Route.jsx`** contiene la configuración relacionada con el enrutamiento cuando se utiliza como módulo independiente.
+
+> Nota: en la implementación actual, el montaje de React Three Fiber y el enrutador se realizan directamente desde `main.jsx`; `App.jsx` no participa actualmente en el montaje principal.
+
+### Flujo de interacción
+
+1. El usuario mueve el cursor, navega con el teclado o selecciona un objeto 3D.
+2. Los componentes 3D envían una clave, como `desarrollo`, `rodaje`, `visual` o `recurso`, mediante las funciones `anunciar` u `openPanel`.
+3. `PTable.jsx` actualiza el tooltip, el anuncio accesible o el panel activo.
+4. `DataPanels.jsx` consulta la información asociada a esa clave.
+5. `InfoPanels.jsx` muestra la ficha correspondiente y permite abrir entrevistas o descargar documentos.
+6. `Video.jsx` abre el video seleccionado y se cierra con el botón o la tecla Escape.
+
+### Gestión de estado
+
+La aplicación no utiliza una biblioteca global de estado. El estado se administra principalmente dentro de `PTable.jsx` mediante hooks de React:
+
+- `panelActivo`: identifica la ficha informativa abierta.
+- `modalAbierto`: identifica la ficha institucional abierta.
+- `videoAbierto`: contiene el identificador y el título del video seleccionado.
+- `tooltip` y `mousePos`: controlan el tooltip que sigue al cursor.
+- `anuncio`: alimenta la región live usada para anunciar elementos accesibles.
+- `mesaActiva`: resalta el conjunto de personajes cuando se interactúa con la mesa.
+
+Los objetos individuales mantienen estados locales temporales, como `hovered`, para modificar su escala o el cursor.
+
+### Capas de datos y recursos
+
+Los datos editoriales están separados del componente visual:
+
+- Textos, roles y información de los personajes: `DataPanels.jsx`.
+- Modelos GLB y recursos gráficos: `public/models-3d/`.
+- Entornos HDR: `public/environment/`.
+- Caracterización y lineamientos: `public/pdf/`.
+- Entrevistas: identificadores de videos de YouTube almacenados en `DataPanels.jsx`.
+
+### Arquitectura de accesibilidad
+
+La interacción accesible se integra en dos niveles:
+
+- **React Three A11y** permite asignar roles, descripciones y acciones a objetos 3D.
+- **Interfaces DOM** complementan los objetos 3D con botones visibles, regiones live, etiquetas ARIA, diálogos modales y gestión de enfoque.
+
+Al abrir un panel se guarda el elemento enfocado y, al cerrarlo, el enfoque puede restaurarse al elemento que inició la interacción. Las ventanas modales admiten cierre con Escape y separan el comportamiento de la escena.
+
 ## Accesibilidad
 
 La interfaz incorpora textos alternativos, controles accesibles mediante teclado, estados anunciados con regiones live y diálogos con gestión de enfoque. Las etiquetas de los elementos tridimensionales permiten reconocer y seleccionar las etapas y los personajes participantes.
