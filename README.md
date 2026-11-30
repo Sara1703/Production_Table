@@ -173,6 +173,7 @@ La interacción accesible se integra en dos niveles:
 
 Al abrir un panel se guarda el elemento enfocado y, al cerrarlo, el enfoque puede restaurarse al elemento que inició la interacción. Las ventanas modales admiten cierre con Escape y separan el comportamiento de la escena.
 
+
 ## Accesibilidad
 
 La interfaz incorpora textos alternativos, controles accesibles mediante teclado, estados anunciados con regiones live y diálogos con gestión de enfoque. Las etiquetas de los elementos tridimensionales permiten reconocer y seleccionar las etapas y los personajes participantes.
