@@ -22,7 +22,6 @@ html,body, #root {
   max-width: 1900px;
   margin: 0 auto;
   border-radius: 13px;
-  overflow: hidden;
   background: #f4f4f4;
   position: relative;
   overflow: hidden;
@@ -68,6 +67,8 @@ html,body, #root {
 .button_uao {
   position: absolute;
   top: 13px;
+  display: inline-flex;
+  align-items: center;
   padding: 0;
   border: 0;
   background: none;
@@ -76,18 +77,24 @@ html,body, #root {
   border-radius: 4px;
 }
 
-.button_univalle { right: 215px; }
-.button_uao      { right: 100px; }
+.button_univalle { top: 5px;right: 40px; padding: 6px; border: 1.5px solid #d4c9c9; border-radius: 6px;}
+.button_uao      { top: 32px; right: 150px; padding: 6px; border: 1.5px solid #d4c9c9; border-radius: 6px; }
 
-.LogoU,
-.LogoUAO {
-  position: static;   /* ya no absolute */
+.LogoU {
+  position: static;
   display: block;
-  height: 100px;
+  height: 95px;
   width: auto;
   object-fit: contain;
 }
 
+.LogoUAO {
+  position: static;
+  display: block;
+  height: 43px;
+  width: auto;
+  object-fit: contain;
+}
 .button_univalle:hover,
 .button_univalle:focus-visible,
 .button_uao:hover,

@@ -1,5 +1,5 @@
-import { Environment, Html, OrbitControls } from "@react-three/drei";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Environment, OrbitControls } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
 import TPosp from "../Objects/TPosp";
 import Tclapperboard from "../Objects/Tclapperboard";
 import TCinemaScreen from "../Objects/TCinemaScreen";
@@ -152,9 +152,9 @@ const PTable = () => {
 
         setTooltip(clave || null);
 
-        if(!clave) return setAnuncio("")
-            const dato = info[clave]
-        if (dato) handleHover(`${dato.titulo}. ${dato.texto}`)
+        if (!clave) {setAnuncio(""); return;}
+            const dato = info[clave];
+        if (dato){ handleHover(`${dato.titulo}. ${dato.texto}`); }
     };
 
     const tabKeyboard = (e) => {
