@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react'
-import { Html, useCursor, useGLTF } from '@react-three/drei'
+import React, {  useState } from 'react'
+import { useCursor, useGLTF } from '@react-three/drei'
 import { useSpring, animated } from '@react-spring/three'
 
 const PTable_redonde = (props) =>{
